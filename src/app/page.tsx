@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 function Card({ s, done }: { s: Scenario; done: boolean }) {
   return (
     <Link className="sc" href={`/practice/${s.id}`}>
-      <span className={`tag${s.group === "g12" ? " book" : ""}`}>{s.tag}</span>
+      <span className={`tag${s.grade ? " book" : ""}`}>{s.tag}</span>
       {done && <span className="done">✓ جرّبته</span>}
       <b>{s.title}</b>
       <small>{s.desc}</small>
@@ -40,19 +40,25 @@ export default async function Home() {
           ))}
         </div>
         <div className="section">
-          <h2>من كتابك: توجيهي (الصف 12)</h2>
-          <p className="lead">لكل وحدة من English for Palestine محادثة بتستعمل فيها كلمات الوحدة.</p>
-          <div className="grid">
-            {SCENARIOS.filter((s) => s.group === "g12").map((s) => (
-              <Card key={s.id} s={s} done={done.has(s.id)} />
-            ))}
-          </div>
+          <h2>من كتابك: الصفوف 10 و11 و12 (توجيهي)</h2>
+          <Link className="bookcta" href="/book">
+            <div>
+              <b>English for Palestine</b>
+              <small>اختار صفك ووحدتك وتدرّب على محادثاتها بكلماتها وقواعدها.</small>
+            </div>
+            <span className="go">←</span>
+          </Link>
         </div>
         <div className="pill">
           <span>بدون علامات</span>
           <span>زر «ساعدني» دايمًا موجود</span>
           <span>تقدر تكتب بدل ما تحكي</span>
         </div>
+        {hasSupabase && (
+          <p className="note" style={{ marginTop: 18 }}>
+            <Link href="/join">عندك كود صف من معلمك؟ انضم هون</Link> · <Link href="/teacher">أنا معلم/ة</Link>
+          </p>
+        )}
       </main>
     </>
   );

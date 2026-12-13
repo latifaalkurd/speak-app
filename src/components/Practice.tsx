@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
-import type { Scenario } from "@/lib/scenarios";
+import { backHref, type Scenario } from "@/lib/scenarios";
 import type { Feedback } from "@/lib/prompts";
 import { ensureSignedIn } from "@/lib/supabase/client";
 import { canListen, createListener, isIOS, Listener, speak, stopSpeaking } from "@/lib/voice/browser";
@@ -242,6 +242,25 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
                     </div>
                   ))}
                 </div>
+                {s.words && (
+                  <div className="box">
+                    <h3>
+                      كلمات الوحدة: استعملت {feedback.used?.length ?? 0} من {s.words.length}
+                    </h3>
+                    <div className="chips">
+                      {s.words.map((w) => {
+                        const ok = feedback.used?.some((u) => u.toLowerCase() === w.toLowerCase());
+                        return (
+                          <span className={`en${ok ? "" : " off"}`} key={w}>
+                            {ok ? "✓ " : ""}
+                            {w}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    {feedback.grammar && <p style={{ marginBottom: 0 }}>{feedback.grammar}</p>}
+                  </div>
+                )}
                 <div className="box">
                   <h3>كلمات استعملتها</h3>
                   <div className="chips">
@@ -258,8 +277,8 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
               <button className="big" onClick={() => window.location.reload()}>
                 جرّب نفس الموقف
               </button>
-              <Link className="btn" href="/">
-                مواقف ثانية
+              <Link className="btn" href={backHref(s)}>
+                {s.grade ? "محادثات الوحدة" : "مواقف ثانية"}
               </Link>
             </div>
           </div>
@@ -272,7 +291,7 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
     <>
       <header className="hero">
         <nav className="topnav">
-          <Link href="/">رجوع</Link>
+          <Link href={backHref(s)}>رجوع</Link>
           <span className="role">{s.roleAr}</span>
           <button onClick={finish} disabled={!sessionId}>
             خلّصت

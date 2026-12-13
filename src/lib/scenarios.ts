@@ -4,7 +4,7 @@
 
 export type Scenario = {
   id: string;
-  group: "daily" | "g12";
+  group: "daily" | "g10" | "g11" | "g12";
   tag: string; // small label on the card
   title: string;
   desc: string;
@@ -13,6 +13,11 @@ export type Scenario = {
   goal: string;
   opener: string;
   words?: string[];
+  // Only for textbook conversations (English for Palestine):
+  grade?: 10 | 11 | 12;
+  unit?: number;
+  lesson?: string; // e.g. "Reading", "Listening", "Speaking task"
+  grammar?: string; // the unit's grammar point, in English, e.g. "used to / be used to"
 };
 
 export const SCENARIOS: Scenario[] = [
@@ -110,6 +115,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u1",
     group: "g12",
+    grade: 12,
+    unit: 1,
     tag: "من كتابك · الوحدة 1",
     title: "أول يوم في الجامعة",
     desc: "تعرّف على زميل جديد واحكي عن اهتماماتك.",
@@ -122,6 +129,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u2",
     group: "g12",
+    grade: 12,
+    unit: 2,
     tag: "من كتابك · الوحدة 2",
     title: "صديق متوتر قبل الامتحانات",
     desc: "صاحبك خايف من التوجيهي. تبادلوا نصائح وتنظيم الوقت.",
@@ -134,6 +143,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u3",
     group: "g12",
+    grade: 12,
+    unit: 3,
     tag: "من كتابك · الوحدة 3",
     title: "موقف مضحك صار معك",
     desc: "احكي لصاحبك عن صدفة غريبة أو موقف مضحك.",
@@ -146,6 +157,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u4",
     group: "g12",
+    grade: 12,
+    unit: 4,
     tag: "من كتابك · الوحدة 4",
     title: "هل إحنا مدمنين على الموبايل؟",
     desc: "طالب بعمل استبيان عن الموبايل ووسائل التواصل.",
@@ -158,6 +171,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u5",
     group: "g12",
+    grade: 12,
+    unit: 5,
     tag: "من كتابك · الوحدة 5",
     title: "وظيفة أحلامك",
     desc: "احكي عن الشغل اللي بتحلم فيه واسأل عن تدريب صيفي.",
@@ -170,6 +185,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u6",
     group: "g12",
+    grade: 12,
+    unit: 6,
     tag: "من كتابك · الوحدة 6",
     title: "فكرة مشروع صغير",
     desc: "اشرح فكرة مشروعك لصاحبك اللي بده يشاركك.",
@@ -182,6 +199,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u7",
     group: "g12",
+    grade: 12,
+    unit: 7,
     tag: "من كتابك · الوحدة 7",
     title: "مباراة امبارح",
     desc: "نقاش عن مباراة كرة قدم ورواتب اللاعبين.",
@@ -194,6 +213,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "g12-u8",
     group: "g12",
+    grade: 12,
+    unit: 8,
     tag: "من كتابك · الوحدة 8",
     title: "زائر أجنبي في فلسطين",
     desc: "عرّفه على عاداتنا واحكيله عن أول يوم إلك بالمدرسة.",
@@ -207,4 +228,14 @@ export const SCENARIOS: Scenario[] = [
 
 export function getScenario(id: string): Scenario | undefined {
   return SCENARIOS.find((s) => s.id === id);
+}
+
+/** Conversations of one textbook unit. */
+export function unitScenarios(grade: number, unit: number): Scenario[] {
+  return SCENARIOS.filter((s) => s.grade === grade && s.unit === unit);
+}
+
+/** Where the "back" button of a conversation should go. */
+export function backHref(s: Scenario): string {
+  return s.grade && s.unit ? `/book/${s.grade}/${s.unit}` : "/";
 }

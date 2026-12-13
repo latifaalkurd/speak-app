@@ -104,3 +104,23 @@ h2 { font-size: 26px; line-height: 1.15; margin: 0 0 6px; }
 .stat b { display: block; font-size: 28px; line-height: 1.1; }
 .stat small { color: var(--mute); }
 .field { width: 100%; font: inherit; min-height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; direction: ltr; text-align: left; }
+
+/* Textbook unit picker */
+.hero.slim { padding-bottom: 22px; }
+.seg { display: inline-flex; gap: 6px; margin-top: 14px; background: rgba(255,255,255,.18); padding: 4px; border-radius: 999px; }
+.seg a { color: #fff; text-decoration: none; padding: 6px 16px; border-radius: 999px; font-weight: 700; }
+.seg a.on { background: #fff; color: var(--sky); }
+.bar { display: block; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--good); }
+.bookcta { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--coral); color: #fff; border-radius: 22px; padding: 18px; text-decoration: none; }
+.bookcta b { font-size: 20px; }
+.bookcta small { display: block; opacity: .95; font-size: 14px; }
+.bookcta span.go { font-size: 28px; }
+.chips span.off { background: var(--card); color: var(--mute); border: 1px solid var(--line); }
+.form { display: flex; flex-direction: column; gap: 10px; }
+.txt.ar { direction: rtl; font-family: inherit; }
+select.txt { border-radius: 16px; }
+.codebig { font: 800 28px var(--font-en), monospace; letter-spacing: 4px; direction: ltr; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th, .tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: start; }
+.assigned { background: var(--sun); color: #3a2a00; border-radius: 18px; padding: 12px 16px; text-decoration: none; display: block; margin-bottom: 14px; font-weight: 700; }
