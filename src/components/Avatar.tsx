@@ -1,4 +1,4 @@
-// "بلبل" — the cartoon character (a Palestine sunbird). Animates when talking (talk) or listening (listen).
+// "زقزوق" — the cartoon character (a Palestine sunbird). Animates when talking (talk) or listening (listen).
 export default function Avatar({ mode, small }: { mode?: "talk" | "listen" | null; small?: boolean }) {
   return (
     <div className={`stage${small ? " small" : ""}${mode ? " " + mode : ""}`}>

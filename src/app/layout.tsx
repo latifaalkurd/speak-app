@@ -7,10 +7,10 @@ const ar = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], weight: ["500", "700
 const en = Nunito({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-en" });
 
 export const metadata: Metadata = {
-  title: "بلبل: تكلّم إنجليزي بدون خوف",
-  description: "تدرّب على المحادثة بالإنجليزي مع بلبل، بدون علامات وبدون خوف.",
+  title: "زقزوق: تكلّم إنجليزي بدون خوف",
+  description: "تدرّب على المحادثة بالإنجليزي مع زقزوق، بدون علامات وبدون خوف.",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "بلبل", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "زقزوق", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
 };
 
