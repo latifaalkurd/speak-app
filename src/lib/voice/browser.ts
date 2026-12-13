@@ -62,15 +62,28 @@ export function createListener(ev: ListenerEvents): Listener | null {
   };
 }
 
+// Zaqzooq's voice: a light, cheerful, slightly high voice that suits a small bird.
+// The browser only offers the voices installed on the device, so we pick the best one
+// we can find (in this order) and raise the pitch a little.
+const VOICE_PREFERENCES: RegExp[] = [
+  /Microsoft Ana/i, // young, playful voice (Edge / Windows)
+  /Microsoft (Jenny|Aria).*(Natural|Online)/i, // clear natural voices (Edge)
+  /Google US English/i, // Chrome / Android
+  /Samantha|Karen|Moira|Tessa/i, // iPhone / Mac
+  /female/i,
+];
+const PITCH = 1.35; // higher than normal = bird-like but still easy to understand
+const BASE_RATE = 1.05; // a bit lively
+
 let voice: SpeechSynthesisVoice | null = null;
 function pickVoice() {
   if (voice || typeof speechSynthesis === "undefined") return voice;
-  const all = speechSynthesis.getVoices();
-  voice =
-    all.find((v) => /en[-_]US/i.test(v.lang) && /female|samantha|google us|aria|jenny/i.test(v.name)) ||
-    all.find((v) => /en[-_](US|GB)/i.test(v.lang)) ||
-    all.find((v) => /^en/i.test(v.lang)) ||
-    null;
+  const en = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  for (const re of VOICE_PREFERENCES) {
+    voice = en.find((v) => re.test(v.name)) ?? null;
+    if (voice) return voice;
+  }
+  voice = en.find((v) => /en[-_]US/i.test(v.lang)) || en[0] || null;
   return voice;
 }
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -80,11 +93,13 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
   };
 }
 
+/** rate: 1 = normal, smaller = slower ("صوت أبطأ"). */
 export function speak(text: string, rate: number, onState: (talking: boolean) => void) {
   if (typeof speechSynthesis === "undefined") return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US";
-  u.rate = rate;
+  u.rate = rate * BASE_RATE;
+  u.pitch = PITCH;
   const v = pickVoice();
   if (v) u.voice = v;
   u.onstart = () => onState(true);

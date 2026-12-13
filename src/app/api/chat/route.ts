@@ -5,7 +5,7 @@ import { rolePlaySystem } from "@/lib/prompts";
 import { getScenario } from "@/lib/scenarios";
 import { countUse } from "@/lib/usage";
 
-// Bulbul's next line in the conversation.
+// Zaqzooq's next line in the conversation.
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const s = getScenario(body.scenarioId);
