@@ -1,26 +1,31 @@
-// "نور" — the cartoon character. Animates when talking (talk) or listening (listen).
+// "بلبل" — the cartoon character (a Palestine sunbird). Animates when talking (talk) or listening (listen).
 export default function Avatar({ mode, small }: { mode?: "talk" | "listen" | null; small?: boolean }) {
   return (
     <div className={`stage${small ? " small" : ""}${mode ? " " + mode : ""}`}>
       <svg className="av" viewBox="0 0 200 220" aria-hidden="true">
         <g className="head">
-          <path d="M40 210c6-38 32-52 60-52s54 14 60 52z" fill="#ff6b4a" />
-          <path d="M88 160h24v14a12 12 0 0 1-24 0z" fill="#e0a47a" />
-          <circle cx="100" cy="100" r="62" fill="#f2bb8f" />
-          <circle cx="38" cy="104" r="11" fill="#f2bb8f" />
-          <circle cx="162" cy="104" r="11" fill="#f2bb8f" />
-          <path d="M38 96c-4-46 26-66 62-66s68 18 62 66c-10-22-30-30-48-30-8 10-30 16-48 14-12 2-22 8-28 16z" fill="#3b2416" />
-          <ellipse cx="78" cy="98" rx="8" ry="10" fill="#2a1d12" />
-          <ellipse cx="122" cy="98" rx="8" ry="10" fill="#2a1d12" />
-          <circle cx="81" cy="94" r="3" fill="#fff" />
-          <circle cx="125" cy="94" r="3" fill="#fff" />
-          <rect className="lid" x="68" y="86" width="20" height="22" rx="10" fill="#f2bb8f" />
-          <rect className="lid" x="112" y="86" width="20" height="22" rx="10" fill="#f2bb8f" />
-          <path d="M68 80q10-7 20 0M112 80q10-7 20 0" stroke="#3b2416" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <circle cx="64" cy="122" r="9" fill="#ff8f7a" opacity=".55" />
-          <circle cx="136" cy="122" r="9" fill="#ff8f7a" opacity=".55" />
-          <ellipse className="mouth" cx="100" cy="142" rx="15" ry="11" fill="#7a1f1f" />
-          <path className="ear" d="M178 92q8 12 0 24M186 84q14 20 0 40" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M58 196c-6 10-8 18-4 22h30zM142 196c6 10 8 18 4 22h-30z" fill="#f08a24"/>
+          <ellipse cx="100" cy="128" rx="70" ry="80" fill="#2f3a8f"/>
+          <path d="M48 150q52 30 104 0" stroke="#2bb3c0" strokeWidth="8" fill="none" opacity=".7"/>
+          <ellipse cx="100" cy="150" rx="46" ry="52" fill="#6f6fd0"/>
+          <path d="M36 130q-26 10-22 46q18-6 30-28z" fill="#2b2b7a"/>
+          <path d="M164 130q26 10 22 46q-18-6-30-28z" fill="#2b2b7a"/>
+          <path d="M80 54q8-30 22-34q-2 18 6 30z" fill="#ff6b4a"/>
+          <path d="M98 52q14-26 30-26q-8 16 0 30z" fill="#4cc38a"/>
+          <circle cx="76" cy="106" r="18" fill="#fff"/>
+          <circle cx="124" cy="106" r="18" fill="#fff"/>
+          <ellipse cx="76" cy="106" rx="8" ry="10" fill="#2a1d12"/>
+          <ellipse cx="124" cy="106" rx="8" ry="10" fill="#2a1d12"/>
+          <circle cx="79" cy="102" r="3" fill="#fff"/>
+          <circle cx="127" cy="102" r="3" fill="#fff"/>
+          <rect className="lid" x="66" y="94" width="20" height="22" rx="10" fill="#fff"/>
+          <rect className="lid" x="114" y="94" width="20" height="22" rx="10" fill="#fff"/>
+          <path d="M66 82q10-7 20 0M114 82q10-7 20 0" stroke="#2b2b7a" strokeWidth="4" fill="none" strokeLinecap="round"/>
+          <path d="M93 116q7-4 14 0q26 8 46 30q-24-14-46-18q-12-2-14-12z" fill="#2a1d12"/>
+          <path className="mouth" d="M90 136h20q0 12-10 12t-10-12z" fill="#7a1f1f"/>
+          <circle cx="62" cy="134" r="8" fill="#ff8f7a" opacity=".55"/>
+          <circle cx="138" cy="134" r="8" fill="#ff8f7a" opacity=".55"/>
+          <path className="ear" d="M178 92q8 12 0 24M186 84q14 20 0 40" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round"/>
         </g>
       </svg>
     </div>
