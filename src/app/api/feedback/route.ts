@@ -29,6 +29,10 @@ export async function POST(req: Request) {
         why: String(f?.why ?? ""),
       })),
       words: (Array.isArray(v.words) ? v.words : []).slice(0, 12).map(String),
+      used: (Array.isArray(v.used) ? v.used : [])
+        .map(String)
+        .filter((w) => s.words?.some((t) => t.toLowerCase() === w.toLowerCase())),
+      grammar: s.grammar ? String(v.grammar ?? "") : "",
     };
     await finishSession(body.sessionId, { ...fb, sentences: said.length });
     return NextResponse.json(fb);
