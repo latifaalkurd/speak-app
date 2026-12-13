@@ -27,8 +27,8 @@ export default async function Home() {
           {hasSupabase ? <Link href="/progress">تقدّمي</Link> : <span />}
           {hasSupabase && (!me.signedIn || me.anonymous) ? <Link href="/login">احفظ تقدّمي</Link> : <span />}
         </nav>
-        <h1>تكلّم بدون خوف</h1>
-        <p>احكي إنجليزي مع نور. ما في علامات ولا أحد بحكم عليك، والتصحيح بيجي بلطف بعد ما تخلص.</p>
+        <h1>بلبل</h1>
+        <p>تكلّم إنجليزي بدون خوف. ما في علامات ولا أحد بحكم عليك، والتصحيح بيجي بلطف بعد ما تخلص.</p>
         <Avatar />
       </header>
       <main>

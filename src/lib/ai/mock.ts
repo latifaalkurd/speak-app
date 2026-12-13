@@ -22,12 +22,12 @@ export function mockProvider(): AIProvider {
           praise: "حكيت جمل كاملة وما وقفت، وهذا إشي كبير. استمر!",
           fixes: [{ said: "I go to school yesterday", better: "I went to school yesterday", why: "لما نحكي عن الماضي بنستعمل went." }],
           words: ["nice", "thank you"],
-          tip: "جرّب المرة الجاية تسأل نور سؤال كمان.",
+          tip: "جرّب المرة الجاية تسأل بلبل سؤال كمان.",
         } as T;
       return { ar: "احكي إشي بسيط عن حالك، جملة وحدة بتكفي.", en: "I like reading and playing football." } as T;
     },
     async text() {
-      return "(ترجمة تجريبية) هاي جملة نور بالعربي.";
+      return "(ترجمة تجريبية) هاي جملة بلبل بالعربي.";
     },
   };
 }

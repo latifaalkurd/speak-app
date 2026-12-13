@@ -17,7 +17,7 @@ type Item =
 const ERRORS: Record<string, string> = {
   daily_limit: "خلصت محادثات اليوم. ارجع بكرة، وبرافو عليك على تدريب اليوم!",
   session_limit: "وصلنا لآخر المحادثة. اضغط «خلّصت» عشان تشوف ملاحظاتك.",
-  rate_limited: "نور مشغولة شوي. استنى ثواني وجرّب كمان مرة.",
+  rate_limited: "بلبل مشغول شوي. استنى ثواني وجرّب كمان مرة.",
   not_signed_in: "لازم تدخل أول. ارجع للصفحة الرئيسية وجرّب كمان مرة.",
 };
 const errText = (code?: string) => (code && ERRORS[code]) || "صار خطأ بسيط، جرّب كمان مرة.";
@@ -95,7 +95,7 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
       setItems((x) => [...x, { kind: "me", text }]);
       msgs.current = [...msgs.current, { role: "user", content: text }];
       setBusy(true);
-      setStatus("نور بتفكر…");
+      setStatus("بلبل بيفكر…");
       try {
         const { reply } = await post<{ reply: string }>("/api/chat", {
           scenarioId: s.id,
@@ -156,7 +156,7 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
   async function help() {
     if (busy || !sessionId) return;
     setBusy(true);
-    setStatus("نور بتجهزلك مساعدة…");
+    setStatus("بلبل بيجهزلك مساعدة…");
     try {
       const v = await post<{ ar: string; en: string }>("/api/help", { scenarioId: s.id, sessionId, messages: msgs.current });
       setItems((x) => [...x, { kind: "hint", ar: v.ar, en: v.en }]);
@@ -208,7 +208,7 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
           <div className="fb">
             {feedback === null && (
               <div className="box">
-                <h3>نور بتجهز ملاحظاتك…</h3>
+                <h3>بلبل بيجهز ملاحظاتك…</h3>
               </div>
             )}
             {feedback === "empty" && (
@@ -334,7 +334,7 @@ export default function Practice({ scenario: s }: { scenario: Scenario }) {
           </div>
         ) : (
           <div className="dock">
-            <div className="status">{listening ? "نور بتسمعك… لما تخلص اضغط الميكروفون مرة ثانية" : status}</div>
+            <div className="status">{listening ? "بلبل بيسمعك… لما تخلص اضغط الميكروفون مرة ثانية" : status}</div>
             <div className="row">
               {micOk && (
                 <button className={`mic${listening ? " on" : ""}`} onClick={toggleMic} aria-label="احكي" disabled={!sessionId || busy}>
